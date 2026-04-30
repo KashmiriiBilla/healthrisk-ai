@@ -1,0 +1,22 @@
+{
+  "overview": "A secure, full-stack Healthcare Risk Assessment web app that lets medical staff enter patient vitals and instantly receive AI-powered risk scores for diabetes, hypertension, obesity, and heart disease — with a clean, responsive healthcare-themed interface.",
+  "features": [
+    "Internet Identity login and protected patient dashboard",
+    "Patient data entry form with validated inputs (name, age, glucose, BP, BMI, cholesterol)",
+    "Automated risk assessment for diabetes, hypertension, obesity, and heart disease",
+    "Color-coded reports (green/yellow/red) with detailed per-patient views",
+    "Search patients by name and delete with confirmation",
+    "Responsive sidebar (desktop) and bottom nav (mobile) layout",
+    "White and blue healthcare-themed design with smooth animations"
+  ],
+  "category": "healthcare",
+  "tags": [
+    "healthcare",
+    "risk-assessment",
+    "patient-management",
+    "medical",
+    "ai",
+    "full-stack"
+  ],
+  "last_updated": "2026-04-30T05:47:09.794Z"
+}

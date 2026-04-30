@@ -1,0 +1,175 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "General Sans";
+    --font-body: "DM Sans";
+    --font-mono: "JetBrains Mono";
+    --radius: 0.625rem;
+
+    --background: 0.98 0.01 240;
+    --foreground: 0.2 0.02 240;
+    --card: 1.0 0 0;
+    --card-foreground: 0.2 0.02 240;
+    --popover: 1.0 0 0;
+    --popover-foreground: 0.2 0.02 240;
+
+    --primary: 0.55 0.18 260;
+    --primary-foreground: 0.99 0 0;
+
+    --secondary: 0.88 0.06 260;
+    --secondary-foreground: 0.2 0.02 240;
+    --muted: 0.92 0.01 0;
+    --muted-foreground: 0.5 0 0;
+
+    --accent: 0.65 0.2 260;
+    --accent-foreground: 0.99 0 0;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.99 0 0;
+
+    --border: 0.92 0.02 260;
+    --input: 0.96 0.01 0;
+    --ring: 0.55 0.18 260;
+
+    --chart-1: 0.55 0.22 142;
+    --chart-2: 0.72 0.18 88;
+    --chart-3: 0.68 0.22 25;
+    --chart-4: 0.55 0.18 260;
+    --chart-5: 0.88 0.06 260;
+
+    --sidebar: 0.98 0.01 240;
+    --sidebar-foreground: 0.2 0.02 240;
+    --sidebar-primary: 0.55 0.18 260;
+    --sidebar-primary-foreground: 0.99 0 0;
+    --sidebar-accent: 0.92 0.01 0;
+    --sidebar-accent-foreground: 0.2 0.02 240;
+    --sidebar-border: 0.92 0.02 260;
+    --sidebar-ring: 0.55 0.18 260;
+
+    --success: 0.6 0.19 142;
+    --warning: 0.72 0.18 88;
+    --critical: 0.68 0.22 25;
+  }
+
+  .dark {
+    --background: 0.12 0.01 240;
+    --foreground: 0.95 0.01 0;
+    --card: 0.15 0 0;
+    --card-foreground: 0.95 0.01 0;
+    --popover: 0.18 0 0;
+    --popover-foreground: 0.95 0.01 0;
+
+    --primary: 0.72 0.16 260;
+    --primary-foreground: 0.12 0.01 240;
+
+    --secondary: 0.22 0.01 0;
+    --secondary-foreground: 0.85 0.02 260;
+    --muted: 0.25 0 0;
+    --muted-foreground: 0.55 0 0;
+
+    --accent: 0.72 0.16 260;
+    --accent-foreground: 0.12 0.01 240;
+
+    --destructive: 0.65 0.19 22;
+    --destructive-foreground: 0.12 0.01 240;
+
+    --border: 0.22 0.01 0;
+    --input: 0.2 0 0;
+    --ring: 0.72 0.16 260;
+
+    --chart-1: 0.68 0.18 142;
+    --chart-2: 0.78 0.15 88;
+    --chart-3: 0.72 0.18 25;
+    --chart-4: 0.72 0.16 260;
+    --chart-5: 0.55 0.12 260;
+
+    --sidebar: 0.15 0 0;
+    --sidebar-foreground: 0.95 0.01 0;
+    --sidebar-primary: 0.72 0.16 260;
+    --sidebar-primary-foreground: 0.12 0.01 240;
+    --sidebar-accent: 0.25 0 0;
+    --sidebar-accent-foreground: 0.85 0.02 260;
+    --sidebar-border: 0.22 0.01 0;
+    --sidebar-ring: 0.72 0.16 260;
+
+    --success: 0.68 0.18 142;
+    --warning: 0.78 0.15 88;
+    --critical: 0.72 0.18 25;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .text-blue-accent {
+    @apply text-primary font-semibold;
+  }
+
+  .risk-badge-low {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[oklch(var(--success)/0.15)] text-[oklch(var(--success))];
+  }
+
+  .risk-badge-moderate {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[oklch(var(--warning)/0.15)] text-[oklch(var(--warning))];
+  }
+
+  .risk-badge-high {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[oklch(var(--critical)/0.15)] text-[oklch(var(--critical))];
+  }
+
+  .card-elevated {
+    @apply bg-card border border-border rounded-lg shadow-sm transition-smooth hover:shadow-md;
+  }
+
+  .button-primary {
+    @apply bg-primary text-primary-foreground px-4 py-2 rounded-lg font-semibold transition-smooth hover:opacity-90 active:scale-95;
+  }
+
+  .button-secondary {
+    @apply bg-secondary text-secondary-foreground px-4 py-2 rounded-lg font-semibold border border-border transition-smooth hover:bg-muted;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("/assets/fonts/DMSans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "General Sans";
+  src: url("/assets/fonts/GeneralSans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/JetBrainsMono.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}

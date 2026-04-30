@@ -1,0 +1,43 @@
+type UserId = nat;
+type Timestamp = int;
+type RiskReport = 
+ record {
+   diabetes: RiskLevel;
+   heartDisease: RiskLevel;
+   hypertension: RiskLevel;
+   obesity: RiskLevel;
+   overall: RiskLevel;
+ };
+type RiskLevel = 
+ variant {
+   High;
+   Low;
+   Moderate;
+   Normal;
+   Overweight;
+   Underweight;
+ };
+type PatientRecord = 
+ record {
+   patient: Patient;
+   report: RiskReport;
+ };
+type Patient = 
+ record {
+   age: nat;
+   bloodPressure: nat;
+   bmi: float64;
+   cholesterol: float64;
+   createdAt: Timestamp;
+   glucose: float64;
+   id: UserId;
+   name: text;
+ };
+service : {
+  addPatient: (name: text, age: nat, glucose: float64, bloodPressure: 
+   nat, bmi: float64, cholesterol: float64) -> (PatientRecord);
+  deletePatient: (id: nat) -> (bool);
+  getAllPatients: () -> (vec PatientRecord) query;
+  getPatient: (id: nat) -> (opt PatientRecord) query;
+  searchPatients: (searchTerm: text) -> (vec PatientRecord) query;
+}

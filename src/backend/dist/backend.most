@@ -1,0 +1,39 @@
+// Version: 1.0.0
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type PatientRecord__159152098 =
+  {patient : Patient__512300474; report : RiskReport__28943045};
+type Patient__512300474 =
+  {
+    age : Nat;
+    bloodPressure : Nat;
+    bmi : Float;
+    cholesterol : Float;
+    createdAt : Timestamp__693416333;
+    glucose : Float;
+    id : UserId__240306499;
+    name : Text
+  };
+type RiskLevel__764156121 =
+  {#High; #Low; #Moderate; #Normal; #Overweight; #Underweight};
+type RiskReport__28943045 =
+  {
+    diabetes : RiskLevel__764156121;
+    heartDisease : RiskLevel__764156121;
+    hypertension : RiskLevel__764156121;
+    obesity : RiskLevel__764156121;
+    overall : RiskLevel__764156121
+  };
+type Timestamp__301639476 = Int;
+type Timestamp__693416333 = Timestamp__301639476;
+type UserId__158757552 = Nat;
+type UserId__240306499 = UserId__158757552;
+actor {
+  stable patients :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?PatientRecord__159152098]];
+      var elementIndex : Nat__490723111
+    };
+  stable state : {var nextId : Nat}
+};
